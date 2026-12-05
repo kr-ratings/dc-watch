@@ -1,7 +1,7 @@
 /* namepf 공통 — 카드 아래 긴 설명(.foot · .explain)은 두 줄만 보이고 '더보기'로 펼침.
    내용은 그대로 두고 보이는 줄 수만 줄임. 데이터를 다시 그려도 자동으로 다시 붙음. */
 (function () {
-  var SEL = '.foot,.explain';
+  var SEL = '.foot,.explain,.units-foot,.rt-foot,.hfoot';
   function check(el) {
     var b = el.nextElementSibling;
     if (!b || !b.classList.contains('npf-more')) return;
