@@ -372,6 +372,32 @@ footer .ct{white-space:nowrap}
 .say{border-radius:14px;padding:12px 14px}
 .explain{border-radius:14px;padding:10px 14px}
 .foot{font-size:.74rem}
+/* 요약 카드 — 유동화 사이트와 같은 꼬리표 · 증감 알약, 휴대폰에서는 2×2 */
+.kpi .name>span{background:var(--n-info);padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:600;color:var(--n-th)}
+.kpi .num small{font-size:1rem;font-weight:700;color:var(--n-th);margin-left:3px}
+.chg{font-family:var(--f-sans);font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--n-info)}
+.chg.up{background:color-mix(in srgb,var(--up) 11%,transparent)}
+.chg.down{background:color-mix(in srgb,var(--down) 11%,transparent)}
+.split{align-content:flex-start}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi + .kpi{border-left:0;border-top:0}
+  .kpi:nth-child(even){border-left:1px solid var(--n-row)}
+  .kpi:nth-child(n+3){border-top:1px solid var(--n-row)}
+  .kpi{padding:16px 14px 14px;gap:5px}
+  .kpi .name{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px}
+  .kpi .name b{font-size:.92rem;text-wrap:balance}
+  .kpi .name b .nb{display:block;white-space:normal;font-size:.8em;font-weight:600;color:var(--n-th)}
+  .kpi .name>span{font-size:.66rem;padding:2px 7px}
+  .kpi .val{gap:5px 8px}
+  .kpi .val .num{flex-basis:100%}
+  .kpi .num{font-size:1.7rem}
+  .kpi .num small{font-size:.9rem}
+  .chg{font-size:.72rem;padding:2px 8px}
+  .split{flex-direction:column;flex-wrap:nowrap;gap:2px;font-size:.72rem}
+  .split b{white-space:nowrap}
+  .kpi .src{font-size:.66rem;text-wrap:balance}
+}
 </style>
 <script src="/npf.js" defer></script>
 <script src="/npf-app.js?v=3" defer></script>
@@ -603,12 +629,12 @@ function renderKPI(){
   const bars=(()=>{ const W=240,H=40,n=G.length,mx=Math.max(...G.map(g=>g.c)),mn=Math.min(0,...G.map(g=>g.c)),bw=W/n; const y=v=>H-2-(v-mn)/(mx-mn||1)*(H-4);
     return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`+G.map((g,i)=>`<rect x="${(i*bw+bw*.18).toFixed(1)}" y="${Math.min(y(g.c),y(0)).toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${Math.max(1,Math.abs(y(g.c)-y(0))).toFixed(1)}" rx="1.5" fill="var(--accent)" fill-opacity="${i===n-1?1:.32}"/>`).join("")+`</svg>`; })();
 
-  const card=(name,tag,num,unit,chg,split,src)=>`<div class="kpi"><div class="name"><b>${name}</b><span>${tag}</span></div><div class="val"><span class="num">${num}<small>${unit}</small></span>${chg}</div>${split}<div class="src">${src}</div></div>`;
+  const card=(name,tag,num,unit,chg,split,src)=>`<div class="kpi"><div class="name"><b>${name}</b><span>${tag}</span></div><div class="val"><span class="num">${num}<small>${unit}</small></span>${chg}</div>${split}<div class="src">${src.replace(/ · /g,"\u00a0· ")}</div></div>`;
   $("#kpis").innerHTML=
     card("데이터센터 건축허가","최근 12개월",fmt(p1.length),"건",`<span class="chg ${pctCls(sum(p1),sum(p0))}">연면적 ${pctTxt(sum(p1),sum(p0))}</span>`,`<div class="split"><span>연면적 <b>${fmt(sum(p1)/1e4,1)}만㎡</b></span><span>직전 12개월 <b>${fmt(p0.length)}건 · ${fmt(sum(p0)/1e4,1)}만㎡</b></span></div>`,"건축HUB 건축인허가 · 허가일 기준")+
     card("착공","최근 12개월",fmt(s1.length),"건",`<span class="chg ${pctCls(sum(s1),sum(s0))}">연면적 ${pctTxt(sum(s1),sum(s0))}</span>`,`<div class="split"><span>연면적 <b>${fmt(sum(s1)/1e4,1)}만㎡</b></span><span>최근 12개월 준공 <b>${fmt(d1.length)}건 · ${fmt(sum(d1)/1e4,1)}만㎡</b></span></div>`,"건축HUB 건축인허가 · 실제착공일 기준")+
     card("공사 중","현재",fmt(live.length),"건","",`<div class="split"><span>연면적 <b>${fmt(sum(live)/1e4,1)}만㎡</b></span><span>수도권 <b>${fmt(live.filter(r=>CAP.has(r.sd)).length)}건</b></span><span>비수도권 <b>${fmt(live.filter(r=>!CAP.has(r.sd)).length)}건</b></span></div>`,"착공일이 있고 사용승인일이 없는 건")+
-    card("데이터센터 신규 가동 <span class=\"nb\">(추가 실사용량 추정)</span>",`최근 1년 · 수도권`,sgn(cNow),"MW","",`<div class="kb"><div class="split"><span>1년 전 같은 기간 <b>${sgn(cYr)}MW</b></span><span>비수도권 <b>${sgn(rNow)}MW</b></span></div>`+bars+`</div>`,`정보통신업 전기 사용량 증가분(한국전력)${dcp!=null?` · ${fmt(dcp,0)}%가 데이터센터 가동 지역`:""} · 막대는 해마다 증가분`);
+    card("데이터센터 신규 가동 <span class=\"nb\">(추가 실사용량 추정)</span>",`최근 1년 · 수도권`,sgn(cNow),"MW","",`<div class="kb"><div class="split"><span>1년 전 같은 기간 <b>${sgn(cYr)}MW</b></span><span>비수도권 <b>${sgn(rNow)}MW</b></span></div>`+bars+`</div>`,`정보통신업 전기 사용량 증가분(한국전력)${dcp!=null?` · <span style="white-space:nowrap">${fmt(dcp,0)}%가</span> 데이터센터 가동 지역`:""} · 막대는 해마다 증가분`);
 
   const cov=D.permits.coverage, done=Object.values(cov).reduce((s,v)=>s+v[0],0), tot=Object.values(cov).reduce((s,v)=>s+v[1],0);
   $("#sum-note").textContent=D.permits.complete?`인허가 전국 수집 완료 (${String(D.permits.updated||"").replace(/^\d{2}(\d{2})(\d{2})(\d{2})$/,"'$1.$2.$3")} 기준 집계 완료)`:`인허가는 전국 수집 진행 중(${fmt(done/tot*100,0)}%) — 아래 숫자는 수집된 지역 기준`;
