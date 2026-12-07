@@ -6,6 +6,8 @@ import json, re, statistics as st
 
 osm = json.load(open("data/osm_subs.json", encoding="utf-8"))
 hr = json.load(open("data/kepco_headroom.json", encoding="utf-8"))
+if not hr.get("subs"):  # 변전소 목록이 비면 위치 파일을 비우지 않고 그대로 둔다
+    print("kepco_headroom 변전소 없음 — geo_subs 유지"); raise SystemExit(0)
 units = json.load(open("data/bjd_units.json", encoding="utf-8"))
 pts = json.load(open("data/geo_bjd_pts.json", encoding="utf-8"))
 
