@@ -66,6 +66,14 @@ def collect():
         except Exception as e:  # 한 시 · 도가 실패해도 나머지는 남긴다
             print("err", sd, repr(e)[:120])
         time.sleep(0.5)
+    # 응답은 왔는데 변전소 이름이 비어 있거나 크게 줄었으면(한전 화면 · 응답 형식 변경 등) 덮어쓰지 않고 이전 자료를 둔다
+    prev = {}
+    try:
+        prev = json.load(open(OUT, encoding="utf-8")).get("subs") or {}
+    except Exception:
+        pass
+    if not subs or (prev and len(subs) < len(prev) * 0.5):
+        print("한전 여유정보", len(subs), "곳(이전", len(prev), "곳) — 이전 자료 유지"); return
     out = {"updated": dt.date.today().isoformat(), "subs": subs, "sido": sido_subs,
            "sgg": {sd: {g: v for g, v in gs.items()} for sd, gs in sgg.items()},
            "src": "한국전력 사이버지점 전력공급 여유지도(345kV 변전소 기준)"}

@@ -363,7 +363,7 @@ footer .ct{white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<link rel="stylesheet" href="/npf.css?v=20261207mc">
+<link rel="stylesheet" href="/npf.css?v=20261207mc2">
 <style id="npf-site">
 /* 데이터센터 사이트 다듬기 — 공통 npf.css 다음에 적용 */
 .st{border:0;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,currentColor 12%,transparent)}
@@ -418,7 +418,7 @@ table.mc>tbody>tr>td:nth-child(11){grid-area:5/1/6/-1}
 }
 </style>
 <script src="/npf.js" defer></script>
-<script src="/npf-app.js?v=4mc" defer></script>
+<script src="/npf-app.js?v=5mc" defer></script>
 </head>
 <body>
 <!--npf-bar--><div class="npf-bar"><div class="npf-in" style="max-width:1680px"><a class="npf-logo" href="https://namepf.com/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="12" height="12" rx="3.5" style="fill:var(--n-l1,#14306E)"/><rect x="14" width="12" height="12" rx="3.5" fill="#2F6FED"/><rect y="14" width="12" height="12" rx="3.5" fill="#2F6FED"/><rect x="14" y="14" width="12" height="12" rx="3.5" fill="#8DB2F6"/></svg><span>namepf</span></a><nav class="npf-nav" aria-label="namepf 대시보드"><a href="https://namepf.com/">홈</a><a href="https://cons.namepf.com/">시공사 · 신용등급</a><a href="https://abs.namepf.com/">유동화 · 금리</a><a href="https://apt.namepf.com/">아파트 수급</a><a href="https://dc.namepf.com/" aria-current="page">데이터센터</a></nav></div></div><!--/npf-bar-->
@@ -1028,6 +1028,7 @@ function placeLabels(pts,W,H,m){ // 점 옆에 이름이 서로 겹치지 않게
 }
 function renderHeadroom(){
   const H=D.permits.headroom; if(!H){ $("#hr-say").textContent="한전 공급 여유 자료를 불러오지 못했습니다."; return; }
+  if(!H.subs||!Object.keys(H.subs).length){ $("#hr-say").textContent=""; $("#hr-bars").innerHTML=""; return; }  // 변전소 목록이 비면 '0곳 · 0MW' 같은 틀린 문장을 내지 않는다
   const SUB=H.subs, uniq=names=>[...new Set(names)], sumOf=ns=>ns.reduce((a,n)=>a+(SUB[n]||0),0);
   const capN=uniq(["서울","인천","경기"].flatMap(k=>H.sido[k]||[])), capPos=capN.filter(n=>(SUB[n]||0)>0);
   const allN=Object.keys(SUB), regN=allN.filter(n=>!capN.includes(n)), regSum=sumOf(regN);
