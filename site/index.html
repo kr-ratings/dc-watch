@@ -363,7 +363,7 @@ footer .ct{white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<link rel="stylesheet" href="/npf.css?v=20261206b">
+<link rel="stylesheet" href="/npf.css?v=20261207a">
 <style id="npf-site">
 /* 데이터센터 사이트 다듬기 — 공통 npf.css 다음에 적용 */
 .st{border:0;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,currentColor 12%,transparent)}
@@ -398,6 +398,8 @@ footer .ct{white-space:nowrap}
   .split b{white-space:nowrap}
   .kpi .src{font-size:.66rem;text-wrap:balance}
 }
+/* 단계 표시 — 착공 전 회색 · 공사 중 파랑 · 준공 초록 */
+.st.s-p{color:var(--muted)}
 </style>
 <script src="/npf.js" defer></script>
 <script src="/npf-app.js?v=3" defer></script>
@@ -428,7 +430,7 @@ footer .ct{white-space:nowrap}
   </section>
 
   <section aria-labelledby="h-pm">
-    <div class="sec-head"><h2 id="h-pm">데이터센터 건축 허가 · 착공 · 준공 추이</h2><span class="note" id="pm-note"></span></div>
+    <div class="sec-head"><h2 id="h-pm">데이터센터 건축 허가·착공·준공 추이</h2><span class="note" id="pm-note"></span></div>
     <div class="pm-grid">
     <div class="card">
         <div class="chart-top">
@@ -471,7 +473,7 @@ footer .ct{white-space:nowrap}
   </section>
 
   <section aria-labelledby="h-list">
-    <div class="sec-head"><h2 id="h-list">데이터센터 인허가 목록</h2><span class="note">층별 용도에 '데이터센터'가 들어간 허가 대장 · 용량은 기사 · 공개 보고서로 확인된 값만(매일 재검색) · 관련 기사는 이름 + 지역이 맞는 것만 자동 연결</span></div>
+    <div class="sec-head"><h2 id="h-list">데이터센터 인허가 목록</h2><span class="note">층별 용도에 '데이터센터'가 들어간 허가 대장</span></div>
     <p class="funnel" id="funnel"></p>
     <div class="filters">
       <div class="seg" role="group" aria-label="단계">
@@ -503,6 +505,7 @@ footer .ct{white-space:nowrap}
         <tbody id="tb"></tbody>
       </table>
     </div>
+    <p class="sec-foot">용량은 기사 · 공개 보고서로 확인된 값만(매일 재검색) · 관련 기사는 이름 + 지역이 맞는 것만 자동 연결</p>
   </section>
 
   <section aria-labelledby="h-ict">
@@ -547,7 +550,7 @@ footer .ct{white-space:nowrap}
         <div class="card scroll"><ul class="list" id="news"></ul></div>
       </div>
       <div>
-        <div class="sec-head"><h2 id="h-law">제도 · 일정</h2><span class="note" id="law-note"></span></div>
+        <div class="sec-head"><h2 id="h-law">제도와 일정</h2><span class="note" id="law-note"></span></div>
         <div class="card">
           <div class="tl-top"><label class="f" for="tl-tag">분야 <select id="tl-tag"></select></label><span class="note foot" id="tl-chk"></span></div>
           <div class="scroll" id="tl-box"><ol class="tline" id="tline"></ol></div>
@@ -557,7 +560,7 @@ footer .ct{white-space:nowrap}
   </section>
 
   <details class="info">
-    <summary>용어 · 기준</summary>
+    <summary>용어와 기준</summary>
     <div class="gl">
       <div><b>데이터센터 인허가</b>건축 인허가 대장에서 주용도가 '방송통신시설'이고 층별 용도에 '데이터센터'가 있는 건입니다. 업무시설 등 다른 주용도 건물 안의 소규모 전산실은 잡히지 않습니다.</div>
       <div><b>허가 · 착공 · 준공</b>대장의 건축허가일 · 실제착공일 · 사용승인일입니다. 착공일이 비어 있으면 '착공 전', 사용승인일이 있으면 '준공'으로 분류합니다.</div>
@@ -572,12 +575,12 @@ footer .ct{white-space:nowrap}
       <div><b>PUE · 가동률</b>PUE는 데이터센터 전체 전력 ÷ IT 장비 전력으로, 냉방 · 전력 손실을 얼마나 더 쓰는지 보여 줍니다(낮을수록 효율적). 가동률은 계약한 IT 용량 대비 실제 평균 사용 비율입니다.</div>
       <div><b>관할 변전소 추가 여유</b>한전 '전력공급 여유지도'에서 그 시 · 군 · 구에 전기를 보내는 345kV 변전소의 공급 여유용량(MW)입니다. 이미 배정된 사업장 몫을 뺀 뒤 남은 값이라, '–'(남은 여유 없음)는 그 지역에 새 대형 수전을 더 넣기 어렵다는 뜻이지 표에 있는 사업장이 전력을 못 받는다는 뜻은 아닙니다. 변압기 용량 기준 참고값이라 실제 공급 가능 여부는 전기사용 신청 뒤 정해집니다.</div>
       <div><b>분산에너지특화지역</b>분산에너지법에 따라 지역 발전 전기를 한전을 거치지 않고 직접 사고팔 수 있도록 지정한 곳입니다(2025년 7곳). 데이터센터 입장에서는 직접 PPA · 구역전기 공급과 계통 부담 완화가 가능한 지역입니다.</div>
-      <div><b>제도 · 일정</b>정부 · 국회 발표와 보도를 매일 다시 검색해 진행 상황(완료 · 진행 중 · 계류 · 예정)과 새 항목을 반영합니다. 정확한 내용은 각 항목의 출처 원문에서 확인하세요.</div>
+      <div><b>제도와 일정</b>정부 · 국회 발표와 보도를 매일 다시 검색해 진행 상황(완료 · 진행 중 · 계류 · 예정)과 새 항목을 반영합니다. 정확한 내용은 각 항목의 출처 원문에서 확인하세요.</div>
     </div>
   </details>
 
   <footer>
-    <details class="fnote"><summary>자료 출처 · 이용 안내</summary>
+    <details class="fnote"><summary>자료 출처와 이용 안내</summary>
     <p>출처: 국토교통부 건축HUB 건축인허가정보(공공데이터포털), 행정안전부 법정동코드, 한국전력 전력데이터 개방포털(산업분류별 · 계약종별 전력사용량), 한국전력거래소(EPSIS 지역별 발전량), 한국전력 사이버지점(전력공급 여유지도), 정부 · 국회 발표와 언론 보도 · 공개 시장 보고서(제도 · 일정, 용량 — 매일 확인), Google 뉴스. 지도: 통계청 SGIS 행정구역 경계(공공누리 제1유형, <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a> 가공), 도로명주소 행정구역도(GIS Developer 배포), Natural Earth. 이 화면은 공개된 자료를 자동으로 모아 정리한 개인 참고용 자료이며, 정리 과정에서 누락 · 오기가 생길 수 있고 원문과 다를 수 있습니다.</p>
     <p>이 화면의 어떤 내용도 투자 권유나 여신 · 의사결정의 근거가 아니며, 이를 이용해 생긴 결과에 대해 작성자는 책임지지 않습니다. 정확한 내용은 세움터 건축물대장과 각 기관 원문에서 확인하시기 바랍니다.</p>
     </details>
@@ -637,7 +640,7 @@ function renderKPI(){
     card("데이터센터 신규 가동 <span class=\"nb\">(추가 실사용량 추정)</span>",`최근 1년 · 수도권`,sgn(cNow),"MW","",`<div class="kb"><div class="split"><span>1년 전 같은 기간 <b>${sgn(cYr)}MW</b></span><span>비수도권 <b>${sgn(rNow)}MW</b></span></div>`+bars+`</div>`,`정보통신업 전기 사용량 증가분(한국전력)${dcp!=null?` · <span style="white-space:nowrap">${fmt(dcp,0)}%가</span> 데이터센터 가동 지역`:""} · 막대는 해마다 증가분`);
 
   const cov=D.permits.coverage, done=Object.values(cov).reduce((s,v)=>s+v[0],0), tot=Object.values(cov).reduce((s,v)=>s+v[1],0);
-  $("#sum-note").textContent=D.permits.complete?`인허가 전국 수집 완료 (${String(D.permits.updated||"").replace(/^\d{2}(\d{2})(\d{2})(\d{2})$/,"'$1.$2.$3")} 기준 집계 완료)`:`인허가는 전국 수집 진행 중(${fmt(done/tot*100,0)}%) — 아래 숫자는 수집된 지역 기준`;
+  $("#sum-note").textContent=D.permits.complete?`${String(D.permits.updated||"").replace(/^\d{2}(\d{2})(\d{2})(\d{2})$/,"'$1.$2.$3")} 기준 · 인허가 전국 수집 완료`:`인허가는 전국 수집 진행 중(${fmt(done/tot*100,0)}%) — 아래 숫자는 수집된 지역 기준`;
 }
 
 /* ── 인허가 추이 ── */
@@ -1077,7 +1080,7 @@ function renderTimeline(){
 function renderNews(){
   const N=(D.policy.news||[]).slice(0,40);
   $("#news").innerHTML=N.map(n=>`<li><span class="d">${yd(n.d.slice(0,10))}</span><span><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a><small>${esc(n.src)}</small></span></li>`).join("")||`<li class="empty">기사가 없습니다.</li>`;
-  $("#news-note").textContent="PF · 착공 · 준공 · 인수 · 인허가 · 전력 키워드 · 매일 갱신";
+  $("#news-note").textContent="PF·착공·준공·인수·인허가·전력 키워드 · 매일 갱신";
 }
 
 function drawCharts(){ renderMap(); renderPM(); renderAbsorb(); renderScatter(); }
