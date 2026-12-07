@@ -40,6 +40,8 @@ jobs:
             i=$((i+1))
             python collector/permits.py --sido "$SIDO" --exclude-sgg "$EXC" --since "${SINCE:-20200101}" --limit $CH --max-seconds 1500 --workers "${WORKERS:-3}" --only "${ONLY:-}" || true
             python collector/build.py || true
+            # 새로 모은 자료가 갑자기 비었거나 크게 줄었으면 그 파일은 직전 것 유지(공통 점검)
+            python3 tools/data_guard.py data/permits.json data/bjd_units.json site/data/dash.json || true
             git add data/permits.json data/state data/bjd_units.json site/data/dash.json || true
             git diff --cached --quiet || git commit -q -m "[CF-Pages-Skip] 인허가 수집 $(date -u +%F) ($i)"
             git pull --rebase -X theirs -q origin main || true
@@ -64,6 +66,8 @@ jobs:
         if: always()
         run: |
           git config user.name "dc-watch-bot"; git config user.email "dc-watch-bot@users.noreply.github.com"
+          # 새로 모은 자료가 갑자기 비었거나 크게 줄었으면 그 파일은 직전 것 유지(공통 점검)
+          python3 tools/data_guard.py data/permits.json data/bjd_units.json site/data/dash.json || true
           git add data/permits.json data/state data/bjd_units.json site/data/dash.json || true
           git diff --cached --quiet || git commit -m "[CF-Pages-Skip] 인허가 수집 $(date -u +%F)"
           git pull --rebase -X theirs -q origin main || true
