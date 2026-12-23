@@ -2,6 +2,7 @@
 import datetime as dt, email.utils, html, re
 from common import get, load_json, save_json
 from kis_guard import kis_ok  # 한국투자증권 · 한국금융지주 계열 부정 기사는 싣지 않는다
+from paid_guard import free_ok  # 구독해야 읽을 수 있는 매체는 싣지 않는다
 
 OUT = "data/policy.json"
 BILL_KW = ["데이터센터", "분산에너지", "전력계통", "전력망"]
@@ -33,7 +34,7 @@ def news():
                 pub = email.utils.parsedate_to_datetime(g("pubDate"))
             except Exception:
                 continue
-            if pub < cutoff:
+            if pub < cutoff or not free_ok(src, link):
                 continue
             base = re.sub(r"\s+-\s+[^-]+$", "", title)
             key = re.sub(r"\W", "", base)[:40]

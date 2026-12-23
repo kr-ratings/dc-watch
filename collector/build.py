@@ -3,6 +3,7 @@ import calendar, collections, datetime as dt, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import load_json, save_json
 from kis_guard import kis_ok  # 한국투자증권 · 한국금융지주 계열 부정 기사는 싣지 않는다
+from paid_guard import free_ok  # 구독해야 읽을 수 있는 매체는 싣지 않는다
 
 SHORT = [("서울", "서울"), ("부산", "부산"), ("대구", "대구"), ("인천", "인천"), ("광주", "전남광주"), ("전남광주", "전남광주"), ("전라남", "전남광주"), ("전남", "전남광주"),
          ("대전", "대전"), ("울산", "울산"), ("세종", "세종"), ("경기", "경기"), ("강원", "강원"), ("충청북", "충북"), ("충청남", "충남"),
@@ -44,7 +45,7 @@ def capacity(h, news, cur):
     if c and c.get("noauto") and not (c.get("mw") or c.get("it")):   # 붙은 기사의 숫자가 다른 사업 것으로 확인된 대지
         return {"none": True, "note": c.get("note") or "공개 자료에서 확인되지 않음", "checked": c.get("checked")}
     if c and (c.get("mw") or c.get("it")):
-        return {k: c.get(k) for k in ("mw", "it", "basis", "txt", "note", "conf", "checked")} | {"src": (c.get("src") or [])[:2]}
+        return {k: c.get(k) for k in ("mw", "it", "basis", "txt", "note", "conf", "checked")} | {"src": [a for a in c.get("src") or [] if free_ok(a.get("o"), a.get("u"))][:2]}
     auto = cap_from_titles(news)
     if auto:
         return auto
@@ -164,6 +165,9 @@ def permits():
     units = load_json("data/bjd_units.json", None) or load_json("data/bjd_units_seed.json", [])
     geo = Geo(units)
     pn = load_json("data/permit_news.json", {})
+    paid = [f"{k} {a.get('o')}" for k, c in cur.items() for f in ("src", "news") for a in c.get(f) or [] if not free_ok(a.get("o"), a.get("u"))]
+    if paid:
+        print("유료 매체 링크(화면에서 뺌 · 무료 기사나 공식 자료로 바꿀 것):", ", ".join(paid))
     rows = []
     for h in d["items"]:
         if not h.get("dc"):
@@ -174,12 +178,14 @@ def permits():
         pms, stc, apr = ymd(h.get("archPmsDay")), ymd(h.get("realStcnsDay")), ymd(h.get("useAprDay"))
         stage = "준공" if apr else ("공사 중" if stc else "착공 전")
         addr = re.sub(r"\s+", " ", (h.get("platPlc") or "").replace("번지", "")).strip()
-        news = [{k: a[k] for k in ("t", "src", "d", "u")} for a in (pn.get(str(h["mgmPmsrgstPk"]), {}).get("items") or []) if kis_ok(a.get("t"))]
+        news = [{k: a[k] for k in ("t", "src", "d", "u")} for a in (pn.get(str(h["mgmPmsrgstPk"]), {}).get("items") or [])
+                if kis_ok(a.get("t")) and free_ok(a.get("src"), a.get("u"))]
         # 큐레이션에서 이 대지의 기사로 확인한 것(기사에 동 이름이 없어 자동 검색이 못 찾는 경우)을 앞에 붙인다
         cn = (cur.get(f"{h.get('sigunguCd')}-{h.get('bjdongCd')}-{h.get('bun')}-{h.get('ji')}") or {}).get("news") or []
         if cn:
             seen = {a["u"] for a in cn}
-            news = ([{"t": a["t"], "src": a.get("o", ""), "d": a["d"], "u": a["u"]} for a in cn if kis_ok(a.get("t"))]
+            news = ([{"t": a["t"], "src": a.get("o", ""), "d": a["d"], "u": a["u"]} for a in cn
+                     if kis_ok(a.get("t")) and free_ok(a.get("o"), a.get("u"))]
                     + [a for a in news if a["u"] not in seen])[:3]
         ll, prec = geo.find(h)
         rows.append({"id": h["mgmPmsrgstPk"], "sd": short(h.get("sido")), "sg": h.get("sggNm"), "dong": h.get("dongNmAddr"), "addr": addr,
@@ -391,7 +397,8 @@ def main():
     out = {"built": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M"),
            "permits": perm, "kepco": kep, "power": power(kep), "policy": load_json("data/policy.json", {}),
            "timeline": load_json("data/curated/policy_timeline.json", {"items": []}), "zones": zones(), "layers": layers()}
-    out["policy"]["news"] = [a for a in out["policy"].get("news", []) if kis_ok(a.get("t"))][:60]
+    out["policy"]["news"] = [a for a in out["policy"].get("news", [])
+                            if kis_ok(a.get("t")) and free_ok(a.get("src"), a.get("u"))][:60]
     out["policy"].pop("bills", None)
     save_json("site/data/dash.json", out)
     print("built", len(out["permits"]["rows"]), "dc rows; kepco", kep["latest"], "; self-suff", out["power"]["self_year"], len(out["power"]["self"]))
