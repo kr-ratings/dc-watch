@@ -236,24 +236,10 @@
     "u": "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2025/q2/apac-and-gc/korea---data-center-1h-2025-eng_fin_.pdf?rev=0cb5fa8d986747a0b36fce070e4ffc2d",
     "d": "",
     "o": "Cushman & Wakefield"
-   },
-   {
-    "t": "GS건설 개발 고양 덕이동 20MW 데이터센터 11월 착공",
-    "u": "https://www.dealbook.co.kr/gsgeonseol-goyangsie-deiteosenteo-caggong-heoga-deiteosenteo-buja-geonseolsa/comments/",
-    "d": "2024-10-31",
-    "o": "딜북뉴스"
    }
   ],
   "addr": "경기도 고양시 일산서구 덕이동 309-56번지",
-  "checked": "2026-11-17",
-  "news": [
-   {
-    "t": "GS건설 개발 고양 덕이동 20MW 데이터센터 11월 착공",
-    "u": "https://www.dealbook.co.kr/gsgeonseol-goyangsie-deiteosenteo-caggong-heoga-deiteosenteo-buja-geonseolsa/comments/",
-    "d": "2024-10-31",
-    "o": "딜북뉴스"
-   }
-  ]
+  "checked": "2026-11-17"
  },
  "11560-12100-0031-0000": {
   "mw": 80,
@@ -2127,12 +2113,6 @@
   "conf": "medium",
   "src": [
    {
-    "t": "우리투자증권, 디지털엣지 안산 AI데이터센터 PF 7000억 총액인수 승부수",
-    "u": "https://www.dealbook.co.kr/uritujajeunggweon-dijiteolesji-ansan-aideiteosenteo-pf-7000eog-congaeginsu-seungbusu/",
-    "d": "2026-12-08",
-    "o": "딜북뉴스"
-   },
-   {
     "t": "Digital Edge Secures Fully Powered Ansan Data Center Site in Power-Constrained South Korea, Advancing Expansion",
     "u": "https://www.prnewswire.com/apac/news-releases/digital-edge-secures-fully-powered-ansan-data-center-site-in-power-constrained-south-korea-advancing-expansion-302793521.html",
     "d": "2026-06-08",
@@ -2142,12 +2122,6 @@
   "addr": "경기도 안산시 단원구 성곡동 668-1번지",
   "checked": "2026-12-23",
   "news": [
-   {
-    "t": "우리투자증권, 디지털엣지 안산 AI데이터센터 PF 7000억 총액인수 승부수",
-    "u": "https://www.dealbook.co.kr/uritujajeunggweon-dijiteolesji-ansan-aideiteosenteo-pf-7000eog-congaeginsu-seungbusu/",
-    "d": "2026-12-08",
-    "o": "딜북뉴스"
-   },
    {
     "t": "Digital Edge Secures Fully Powered Ansan Data Center Site in Power-Constrained South Korea, Advancing Expansion",
     "u": "https://www.prnewswire.com/apac/news-releases/digital-edge-secures-fully-powered-ansan-data-center-site-in-power-constrained-south-korea-advancing-expansion-302793521.html",
@@ -2682,22 +2656,9 @@
   "it": null,
   "basis": "미표기",
   "txt": "25MW",
-  "note": "코어비트 기사 제목 '부천에 25MW 데이터센터 건축 허가'(캡스톤자산운용, 원미구, 2025년 5월말 건축허가). 본문 유료라 수전/IT 구분·지번 미확인. 경기일보는 캡스톤 춘의동 65-2(부천신문은 62-2) 공장부지 1만1,455㎡ 사업으로 보도. 'Olympus' 명칭은 보도에서 미확인",
+  "note": "코어비트 기사 제목 '부천에 25MW 데이터센터 건축 허가'(캡스톤자산운용, 원미구, 2025년 5월말 건축허가). 본문이 유료라 링크는 싣지 않음, 수전/IT 구분·지번 미확인. 경기일보는 캡스톤 춘의동 65-2(부천신문은 62-2) 공장부지 1만1,455㎡ 사업으로 보도. 'Olympus' 명칭은 보도에서 미확인",
   "conf": "low",
-  "src": [
-   {
-    "t": "부천에 25MW 데이터센터 건축 허가",
-    "u": "https://www.corebeat.co.kr/article/992",
-    "d": "2025-07-07",
-    "o": "코어비트"
-   },
-   {
-    "t": "부천 춘의동 데이터센터 특고압선 지중화… 인근 공장 근로자 반발 예고",
-    "u": "https://www.kyeonggi.com/article/20230831580127",
-    "d": "2023-09-02",
-    "o": "경기일보"
-   }
-  ],
+  "src": [],
   "addr": "경기도 부천시 원미구 춘의동 65-2번지",
   "checked": "2026-10-19"
  },
